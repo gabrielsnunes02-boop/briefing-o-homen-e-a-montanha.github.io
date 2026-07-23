@@ -1,176 +1,478 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" class="scroll-smooth">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Fale Conosco</title>
+  <title>Briefing — Landing Page de Evento</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    }
-
-    body {
-      background-color: #f4f6f9;
-      color: #333;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 100vh;
-      padding: 20px;
-    }
-
-    .container {
-      background: #ffffff;
-      padding: 32px;
-      border-radius: 12px;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
-      width: 100%;
-      max-width: 480px;
-    }
-
-    h1 {
-      font-size: 24px;
-      margin-bottom: 8px;
-      color: #1a1a1a;
-    }
-
-    p.subtitle {
-      font-size: 14px;
-      color: #666;
-      margin-bottom: 24px;
-    }
-
-    .form-group {
-      margin-bottom: 18px;
-    }
-
-    label {
-      display: block;
-      font-size: 14px;
-      font-weight: 600;
-      margin-bottom: 6px;
-      color: #444;
-    }
-
-    input[type="text"],
-    input[type="email"],
-    textarea {
-      width: 100%;
-      padding: 12px 14px;
-      border: 1px solid #d1d5db;
-      border-radius: 8px;
-      font-size: 15px;
-      outline: none;
-      transition: border-color 0.2s, box-shadow 0.2s;
-    }
-
-    input:focus,
-    textarea:focus {
-      border-color: #2563eb;
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
-    }
-
-    textarea {
-      resize: vertical;
-      min-height: 120px;
-    }
-
-    button {
-      width: 100%;
-      padding: 12px;
-      background-color: #2563eb;
-      color: #ffffff;
-      border: none;
-      border-radius: 8px;
-      font-size: 16px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background-color 0.2s;
-    }
-
-    button:hover {
-      background-color: #1d4ed8;
-    }
-
-    button:disabled {
-      background-color: #93c5fd;
-      cursor: not-allowed;
-    }
-
-    .feedback-message {
-      margin-top: 16px;
-      padding: 12px;
-      border-radius: 6px;
-      font-size: 14px;
-      text-align: center;
-      display: none;
-    }
-
-    .feedback-message.success {
-      display: block;
-      background-color: #d1fae5;
-      color: #065f46;
-      border: 1px solid #a7f3d0;
-    }
-
-    .feedback-message.error {
-      display: block;
-      background-color: #fee2e2;
-      color: #991b1b;
-      border: 1px solid #fca5a5;
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .checkbox-card:has(input:checked) {
+      border-color: #3b82f6;
+      background-color: rgba(59, 130, 246, 0.1);
     }
   </style>
 </head>
-<body>
+<body class="bg-slate-950 text-slate-100 min-h-screen py-8 px-4 sm:px-6 lg:px-8 selection:bg-blue-500 selection:text-white">
 
-  <div class="container">
-    <h1>Entre em Contato</h1>
-    <p class="subtitle">Preencha o formulário abaixo para nos enviar uma mensagem.</p>
+  <div class="max-w-4xl mx-auto bg-slate-900 border border-slate-800 rounded-3xl shadow-2xl overflow-hidden">
+    
+    <!-- Cabeçalho -->
+    <div class="bg-gradient-to-r from-blue-700 via-indigo-700 to-slate-900 p-8 sm:p-12 border-b border-slate-800 relative">
+      <div class="absolute top-0 right-0 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl -z-0 pointer-events-none"></div>
+      <div class="relative z-10">
+        <span class="inline-flex items-center gap-2 px-3 py-1 bg-blue-500/20 border border-blue-400/30 text-blue-300 text-xs font-bold uppercase tracking-wider rounded-full mb-4">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+          Formulário Oficial de Alinhamento
+        </span>
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">Briefing — Landing Page de Evento</h1>
+        <p class="mt-3 text-slate-300 text-sm sm:text-base max-w-2xl leading-relaxed">
+          Preencha detalhadamente este formulário para estruturar o design, os recursos e as funcionalidades do site do seu evento.
+        </p>
+      </div>
+    </div>
 
-    <form id="contact-form" action="https://formspree.io/f/xojgkagv" method="POST">
-      <!-- Assunto do e-mail ao chegar na sua caixa de entrada -->
-      <input type="hidden" name="_subject" value="Novo contato enviado pelo site">
+    <!-- Formulário -->
+    <form action="https://formspree.io/f/xojgkagv" method="POST" id="briefing-evento-form" class="p-6 sm:p-12 space-y-12">
+      
+      <input type="hidden" name="_subject" value="Novo Briefing: Landing Page de Evento">
+      <input type="text" name="_gotcha" class="hidden">
 
-      <!-- Campo Anti-Spam (Honeypot) -->
-      <input type="text" name="_gotcha" style="display:none !important">
+      <!-- 1. INFORMAÇÕES DA IGREJA -->
+      <section class="space-y-6">
+        <div class="flex items-center gap-3 border-b border-slate-800 pb-3">
+          <span class="flex items-center justify-center w-8 h-8 rounded-xl bg-blue-600/20 text-blue-400 font-bold text-sm border border-blue-500/30">1</span>
+          <h2 class="text-xl font-bold text-white">Informações da Igreja</h2>
+        </div>
 
-      <div class="form-group">
-        <label for="name">Nome Completo</label>
-        <input type="text" id="name" name="name" required placeholder="Seu nome">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div>
+            <label for="igreja_nome" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Nome da Igreja *</label>
+            <input type="text" id="igreja_nome" name="1_igreja_nome" required placeholder="Ex: Igreja Batista Central" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-slate-100 placeholder-slate-600 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 text-sm">
+          </div>
+
+          <div>
+            <label for="igreja_local" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Cidade / Estado *</label>
+            <input type="text" id="igreja_local" name="1_igreja_cidade_estado" required placeholder="Ex: Fortaleza / CE" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-slate-100 placeholder-slate-600 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 text-sm">
+          </div>
+
+          <div>
+            <label for="igreja_instagram" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Instagram *</label>
+            <input type="text" id="igreja_instagram" name="1_igreja_instagram" required placeholder="@suaigreja" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-slate-100 placeholder-slate-600 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 text-sm">
+          </div>
+
+          <div>
+            <label for="igreja_site" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Site Atual (se houver)</label>
+            <input type="url" id="igreja_site" name="1_igreja_site" placeholder="https://suaigreja.com.br" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-slate-100 placeholder-slate-600 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 text-sm">
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. INFORMAÇÕES DO EVENTO -->
+      <section class="space-y-6">
+        <div class="flex items-center gap-3 border-b border-slate-800 pb-3">
+          <span class="flex items-center justify-center w-8 h-8 rounded-xl bg-blue-600/20 text-blue-400 font-bold text-sm border border-blue-500/30">2</span>
+          <h2 class="text-xl font-bold text-white">Informações do Evento</h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div>
+            <label for="evento_nome" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Nome do Evento *</label>
+            <input type="text" id="evento_nome" name="2_evento_nome" required placeholder="Ex: Retiro Espiritual 2026" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-slate-100 placeholder-slate-600 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 text-sm">
+          </div>
+
+          <div>
+            <label for="evento_tema" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Tema Principal *</label>
+            <input type="text" id="evento_tema" name="2_evento_tema" required placeholder="Ex: Inabaláveis" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-slate-100 placeholder-slate-600 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 text-sm">
+          </div>
+
+          <div class="sm:col-span-2">
+            <label for="evento_versiculo" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Versículo Base</label>
+            <input type="text" id="evento_versiculo" name="2_evento_versiculo" placeholder='Ex: "Sede firmes e constantes..." — 1 Coríntios 15:58' class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-slate-100 placeholder-slate-600 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 text-sm">
+          </div>
+
+          <div class="sm:col-span-2">
+            <label for="evento_objetivo" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Objetivo do Evento *</label>
+            <input type="text" id="evento_objetivo" name="2_evento_objetivo" required placeholder="Ex: Promover comunhão, alinhamento espiritual e liderança" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-slate-100 placeholder-slate-600 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 text-sm">
+          </div>
+
+          <div class="sm:col-span-2">
+            <label for="evento_descricao" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Descrição Resumida (até 5 linhas) *</label>
+            <textarea id="evento_descricao" name="2_evento_descricao" rows="4" required placeholder="Escreva uma breve introdução explicando o evento para os participantes..." class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-slate-100 placeholder-slate-600 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 text-sm leading-relaxed"></textarea>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. IDENTIDADE VISUAL -->
+      <section class="space-y-6">
+        <div class="flex items-center gap-3 border-b border-slate-800 pb-3">
+          <span class="flex items-center justify-center w-8 h-8 rounded-xl bg-blue-600/20 text-blue-400 font-bold text-sm border border-blue-500/30">3</span>
+          <h2 class="text-xl font-bold text-white">Identidade Visual</h2>
+        </div>
+
+        <div class="space-y-5">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+            <div>
+              <label for="id_existe" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Já possui Identidade Visual?</label>
+              <select id="id_existe" name="3_identidade_existe" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-slate-100 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 text-sm">
+                <option value="Sim">Sim, já temos material pronto</option>
+                <option value="Não">Não, precisa ser criada do zero</option>
+                <option value="Em desenvolvimento">Em desenvolvimento</option>
+              </select>
+            </div>
+            <div>
+              <label for="id_cores" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Cores Oficiais</label>
+              <input type="text" id="id_cores" name="3_identidade_cores" placeholder="Ex: Azul escuro, Amarelo, Preto" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-slate-100 placeholder-slate-600 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 text-sm">
+            </div>
+            <div>
+              <label for="id_fonte" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Fonte Oficial (se houver)</label>
+              <input type="text" id="id_fonte" name="3_identidade_fonte" placeholder="Ex: Montserrat, Inter..." class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-slate-100 placeholder-slate-600 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 text-sm">
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-3">Estilo Desejado *</label>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+              <label class="checkbox-card flex items-center gap-3 p-3.5 bg-slate-950 border border-slate-800 rounded-xl cursor-pointer hover:border-slate-700 transition">
+                <input type="radio" name="3_estilo_desejado" value="Moderno" required class="text-blue-500 focus:ring-0">
+                <span class="text-sm font-medium text-slate-200">Moderno</span>
+              </label>
+              <label class="checkbox-card flex items-center gap-3 p-3.5 bg-slate-950 border border-slate-800 rounded-xl cursor-pointer hover:border-slate-700 transition">
+                <input type="radio" name="3_estilo_desejado" value="Minimalista" class="text-blue-500 focus:ring-0">
+                <span class="text-sm font-medium text-slate-200">Minimalista</span>
+              </label>
+              <label class="checkbox-card flex items-center gap-3 p-3.5 bg-slate-950 border border-slate-800 rounded-xl cursor-pointer hover:border-slate-700 transition">
+                <input type="radio" name="3_estilo_desejado" value="Aventureiro" class="text-blue-500 focus:ring-0">
+                <span class="text-sm font-medium text-slate-200">Aventureiro</span>
+              </label>
+              <label class="checkbox-card flex items-center gap-3 p-3.5 bg-slate-950 border border-slate-800 rounded-xl cursor-pointer hover:border-slate-700 transition">
+                <input type="radio" name="3_estilo_desejado" value="Militar" class="text-blue-500 focus:ring-0">
+                <span class="text-sm font-medium text-slate-200">Militar</span>
+              </label>
+              <label class="checkbox-card flex items-center gap-3 p-3.5 bg-slate-950 border border-slate-800 rounded-xl cursor-pointer hover:border-slate-700 transition">
+                <input type="radio" name="3_estilo_desejado" value="Elegante" class="text-blue-500 focus:ring-0">
+                <span class="text-sm font-medium text-slate-200">Elegante</span>
+              </label>
+              <label class="checkbox-card flex items-center gap-3 p-3.5 bg-slate-950 border border-slate-800 rounded-xl cursor-pointer hover:border-slate-700 transition">
+                <input type="radio" name="3_estilo_desejado" value="Rústico" class="text-blue-500 focus:ring-0">
+                <span class="text-sm font-medium text-slate-200">Rústico</span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. PÚBLICO -->
+      <section class="space-y-6">
+        <div class="flex items-center gap-3 border-b border-slate-800 pb-3">
+          <span class="flex items-center justify-center w-8 h-8 rounded-xl bg-blue-600/20 text-blue-400 font-bold text-sm border border-blue-500/30">4</span>
+          <h2 class="text-xl font-bold text-white">Público-Alvo</h2>
+        </div>
+
+        <div class="space-y-5">
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-3">Quem pode participar? *</label>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <label class="checkbox-card flex items-center gap-3 p-3.5 bg-slate-950 border border-slate-800 rounded-xl cursor-pointer hover:border-slate-700 transition">
+                <input type="checkbox" name="4_publico[]" value="Homens" class="rounded text-blue-500 focus:ring-0">
+                <span class="text-sm font-medium text-slate-200">Homens</span>
+              </label>
+              <label class="checkbox-card flex items-center gap-3 p-3.5 bg-slate-950 border border-slate-800 rounded-xl cursor-pointer hover:border-slate-700 transition">
+                <input type="checkbox" name="4_publico[]" value="Mulheres" class="rounded text-blue-500 focus:ring-0">
+                <span class="text-sm font-medium text-slate-200">Mulheres</span>
+              </label>
+              <label class="checkbox-card flex items-center gap-3 p-3.5 bg-slate-950 border border-slate-800 rounded-xl cursor-pointer hover:border-slate-700 transition">
+                <input type="checkbox" name="4_publico[]" value="Casais" class="rounded text-blue-500 focus:ring-0">
+                <span class="text-sm font-medium text-slate-200">Casais</span>
+              </label>
+              <label class="checkbox-card flex items-center gap-3 p-3.5 bg-slate-950 border border-slate-800 rounded-xl cursor-pointer hover:border-slate-700 transition">
+                <input type="checkbox" name="4_publico[]" value="Jovens" class="rounded text-blue-500 focus:ring-0">
+                <span class="text-sm font-medium text-slate-200">Jovens</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <label for="faixa_etaria" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Faixa Etária</label>
+              <input type="text" id="faixa_etaria" name="4_faixa_etaria" placeholder="Ex: Livre ou Acima de 18 anos" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-slate-100 placeholder-slate-600 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 text-sm">
+            </div>
+            <div>
+              <label for="vagas_maximas" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Quantidade Máxima de Vagas *</label>
+              <input type="number" id="vagas_maximas" name="4_quantidade_vagas" required placeholder="Ex: 100" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-slate-100 placeholder-slate-600 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 text-sm">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. CRONOGRAMA & LOGÍSTICA -->
+      <section class="space-y-6">
+        <div class="flex items-center gap-3 border-b border-slate-800 pb-3">
+          <span class="flex items-center justify-center w-8 h-8 rounded-xl bg-blue-600/20 text-blue-400 font-bold text-sm border border-blue-500/30">5</span>
+          <h2 class="text-xl font-bold text-white">Cronograma & Logística</h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div>
+            <label for="crono_data" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Data do Evento *</label>
+            <input type="text" id="crono_data" name="5_data_evento" required placeholder="Ex: 15 a 17 de Outubro" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-slate-100 placeholder-slate-600 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 text-sm">
+          </div>
+          <div>
+            <label for="crono_horario" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Horário de Inicio *</label>
+            <input type="text" id="crono_horario" name="5_horario_inicio" required placeholder="Ex: 06:00 AM" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-slate-100 placeholder-slate-600 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 text-sm">
+          </div>
+          <div>
+            <label for="crono_retorno" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Horário Previsto de Retorno</label>
+            <input type="text" id="crono_retorno" name="5_horario_retorno" placeholder="Ex: 18:00 PM (Domingo)" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-slate-100 placeholder-slate-600 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 text-sm">
+          </div>
+          <div class="sm:col-span-2 lg:col-span-1">
+            <label for="crono_saida" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Local de Saída *</label>
+            <input type="text" id="crono_saida" name="5_local_saida" required placeholder="Ex: Pátio da Igreja Central" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-slate-100 placeholder-slate-600 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 text-sm">
+          </div>
+          <div class="sm:col-span-2">
+            <label for="crono_chegada" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Local de Chegada / Destino *</label>
+            <input type="text" id="crono_chegada" name="5_local_destino" required placeholder="Ex: Sítio / Monte / Acampamento X" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-slate-100 placeholder-slate-600 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 text-sm">
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. COMO SERÁ A EXPERIÊNCIA -->
+      <section class="space-y-6">
+        <div class="flex items-center gap-3 border-b border-slate-800 pb-3">
+          <span class="flex items-center justify-center w-8 h-8 rounded-xl bg-blue-600/20 text-blue-400 font-bold text-sm border border-blue-500/30">6</span>
+          <h2 class="text-xl font-bold text-white">Experiência & Etapas do Evento</h2>
+        </div>
+
+        <div>
+          <label for="experiencia_passos" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Etapas / Linha do Tempo do Evento *</label>
+          <p class="text-xs text-slate-400 mb-3">Liste a sequência de acontecimentos (Ex: Chegada → Check-in → Primeira Palavra → Subida → Parada 1 → Topo → Ministração → Oração → Retorno)</p>
+          <textarea id="experiencia_passos" name="6_experiencia_passo_a_passo" rows="5" required placeholder="Chegada &#10;↓ &#10;Check-in &#10;↓ &#10;Primeira palavra &#10;↓ &#10;Subida &#10;↓ &#10;Topo / Ministração" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-slate-100 placeholder-slate-600 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 text-sm leading-relaxed font-mono"></textarea>
+        </div>
+      </section>
+
+      <!-- 7. INFORMAÇÕES PRÁTICAS -->
+      <section class="space-y-6">
+        <div class="flex items-center gap-3 border-b border-slate-800 pb-3">
+          <span class="flex items-center justify-center w-8 h-8 rounded-xl bg-blue-600/20 text-blue-400 font-bold text-sm border border-blue-500/30">7</span>
+          <h2 class="text-xl font-bold text-white">Informações Práticas</h2>
+        </div>
+
+        <div class="space-y-5">
+          <div>
+            <label for="pratica_o_que_levar" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">O que o participante deve levar? *</label>
+            <input type="text" id="pratica_o_que_levar" name="7_o_que_levar" required placeholder="Ex: Bíblia, lanterna, água, casaco, roupas leves, calçado fechado..." class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-slate-100 placeholder-slate-600 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 text-sm">
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <label for="pratica_criancas" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Pode levar crianças?</label>
+              <select id="pratica_criancas" name="7_pode_levar_criancas" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-slate-100 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 text-sm">
+                <option value="Não">Não recomendado</option>
+                <option value="Sim">Sim, permitido</option>
+                <option value="Apenas acima de 12 anos">Apenas acima de 12 anos</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="pratica_mochila" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Pode levar mochila/bagagem?</label>
+              <select id="pratica_mochila" name="7_pode_levar_mochila" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-slate-100 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 text-sm">
+                <option value="Sim, mochila pequena de costas">Sim, mochila pequena de costas</option>
+                <option value="Sim, mala completa/médias">Sim, mala completa/médias</option>
+                <option value="Não necessário">Não necessário</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. FORMULÁRIO DE INSCRIÇÃO -->
+      <section class="space-y-6">
+        <div class="flex items-center gap-3 border-b border-slate-800 pb-3">
+          <span class="flex items-center justify-center w-8 h-8 rounded-xl bg-blue-600/20 text-blue-400 font-bold text-sm border border-blue-500/30">8</span>
+          <h2 class="text-xl font-bold text-white">Campos da Inscrição</h2>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-3">Quais dados solicitar dos inscritos? *</label>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+            <label class="checkbox-card flex items-center gap-3 p-3.5 bg-slate-950 border border-slate-800 rounded-xl cursor-pointer hover:border-slate-700 transition">
+              <input type="checkbox" name="8_campos_inscricao[]" value="Nome Completo" checked class="rounded text-blue-500 focus:ring-0">
+              <span class="text-sm font-medium text-slate-200">Nome Completo</span>
+            </label>
+            <label class="checkbox-card flex items-center gap-3 p-3.5 bg-slate-950 border border-slate-800 rounded-xl cursor-pointer hover:border-slate-700 transition">
+              <input type="checkbox" name="8_campos_inscricao[]" value="Telefone / WhatsApp" checked class="rounded text-blue-500 focus:ring-0">
+              <span class="text-sm font-medium text-slate-200">WhatsApp</span>
+            </label>
+            <label class="checkbox-card flex items-center gap-3 p-3.5 bg-slate-950 border border-slate-800 rounded-xl cursor-pointer hover:border-slate-700 transition">
+              <input type="checkbox" name="8_campos_inscricao[]" value="E-mail" checked class="rounded text-blue-500 focus:ring-0">
+              <span class="text-sm font-medium text-slate-200">E-mail</span>
+            </label>
+            <label class="checkbox-card flex items-center gap-3 p-3.5 bg-slate-950 border border-slate-800 rounded-xl cursor-pointer hover:border-slate-700 transition">
+              <input type="checkbox" name="8_campos_inscricao[]" value="Idade" checked class="rounded text-blue-500 focus:ring-0">
+              <span class="text-sm font-medium text-slate-200">Idade</span>
+            </label>
+            <label class="checkbox-card flex items-center gap-3 p-3.5 bg-slate-950 border border-slate-800 rounded-xl cursor-pointer hover:border-slate-700 transition">
+              <input type="checkbox" name="8_campos_inscricao[]" value="Igreja / Congregação" checked class="rounded text-blue-500 focus:ring-0">
+              <span class="text-sm font-medium text-slate-200">Igreja</span>
+            </label>
+            <label class="checkbox-card flex items-center gap-3 p-3.5 bg-slate-950 border border-slate-800 rounded-xl cursor-pointer hover:border-slate-700 transition">
+              <input type="checkbox" name="8_campos_inscricao[]" value="Contato de Emergência" checked class="rounded text-blue-500 focus:ring-0">
+              <span class="text-sm font-medium text-slate-200">Contato Emergência</span>
+            </label>
+            <label class="checkbox-card flex items-center gap-3 p-3.5 bg-slate-950 border border-slate-800 rounded-xl cursor-pointer hover:border-slate-700 transition">
+              <input type="checkbox" name="8_campos_inscricao[]" value="Restrições Médicas / Alimentares" class="rounded text-blue-500 focus:ring-0">
+              <span class="text-sm font-medium text-slate-200">Restrições</span>
+            </label>
+            <label class="checkbox-card flex items-center gap-3 p-3.5 bg-slate-950 border border-slate-800 rounded-xl cursor-pointer hover:border-slate-700 transition">
+              <input type="checkbox" name="8_campos_inscricao[]" value="Aceite do Termo de Responsabilidade" checked class="rounded text-blue-500 focus:ring-0">
+              <span class="text-sm font-medium text-slate-200">Aceite de Termos</span>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. APÓS A INSCRIÇÃO -->
+      <section class="space-y-6">
+        <div class="flex items-center gap-3 border-b border-slate-800 pb-3">
+          <span class="flex items-center justify-center w-8 h-8 rounded-xl bg-blue-600/20 text-blue-400 font-bold text-sm border border-blue-500/30">9</span>
+          <h2 class="text-xl font-bold text-white">Ações Após a Inscrição</h2>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-3">O que acontece após o cadastro? *</label>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <label class="checkbox-card flex items-center gap-3 p-3.5 bg-slate-950 border border-slate-800 rounded-xl cursor-pointer hover:border-slate-700 transition">
+              <input type="checkbox" name="9_pos_inscricao[]" value="Recebe confirmação no WhatsApp" class="rounded text-blue-500 focus:ring-0">
+              <span class="text-sm font-medium text-slate-200">Mensagem no WhatsApp</span>
+            </label>
+            <label class="checkbox-card flex items-center gap-3 p-3.5 bg-slate-950 border border-slate-800 rounded-xl cursor-pointer hover:border-slate-700 transition">
+              <input type="checkbox" name="9_pos_inscricao[]" value="Recebe e-mail de confirmação" class="rounded text-blue-500 focus:ring-0">
+              <span class="text-sm font-medium text-slate-200">E-mail de confirmação</span>
+            </label>
+            <label class="checkbox-card flex items-center gap-3 p-3.5 bg-slate-950 border border-slate-800 rounded-xl cursor-pointer hover:border-slate-700 transition">
+              <input type="checkbox" name="9_pos_inscricao[]" value="Redireciona para Grupo VIP de WhatsApp" class="rounded text-blue-500 focus:ring-0">
+              <span class="text-sm font-medium text-slate-200">Entra em Grupo do WhatsApp</span>
+            </label>
+            <label class="checkbox-card flex items-center gap-3 p-3.5 bg-slate-950 border border-slate-800 rounded-xl cursor-pointer hover:border-slate-700 transition">
+              <input type="checkbox" name="9_pos_inscricao[]" value="Gera QR Code para Entrada / Credenciamento" class="rounded text-blue-500 focus:ring-0">
+              <span class="text-sm font-medium text-slate-200">Gera QR Code do Ingresso</span>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- 10. ADMINISTRAÇÃO -->
+      <section class="space-y-6">
+        <div class="flex items-center gap-3 border-b border-slate-800 pb-3">
+          <span class="flex items-center justify-center w-8 h-8 rounded-xl bg-blue-600/20 text-blue-400 font-bold text-sm border border-blue-500/30">10</span>
+          <h2 class="text-xl font-bold text-white">Administração do Sistema</h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div>
+            <label for="admin_papeis" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Quem terá acesso ao painel? *</label>
+            <input type="text" id="admin_papeis" name="10_quem_tera_acesso" required placeholder="Ex: Pastor, Líder da Juventude, Secretário" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-slate-100 placeholder-slate-600 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 text-sm">
+          </div>
+          <div>
+            <label for="admin_qtd" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Quantidade de Administradores *</label>
+            <input type="number" id="admin_qtd" name="10_quantidade_administradores" required placeholder="Ex: 3" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-slate-100 placeholder-slate-600 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 text-sm">
+          </div>
+        </div>
+      </section>
+
+      <!-- 11. FUNCIONALIDADES DESEJADAS -->
+      <section class="space-y-6">
+        <div class="flex items-center gap-3 border-b border-slate-800 pb-3">
+          <span class="flex items-center justify-center w-8 h-8 rounded-xl bg-blue-600/20 text-blue-400 font-bold text-sm border border-blue-500/30">11</span>
+          <h2 class="text-xl font-bold text-white">Funcionalidades do Sistema</h2>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-3">Marque o que deseja no projeto: *</label>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+            <label class="checkbox-card flex items-center gap-3 p-3.5 bg-slate-950 border border-slate-800 rounded-xl cursor-pointer hover:border-slate-700 transition">
+              <input type="checkbox" name="11_funcionalidades[]" value="Contador de vagas" class="rounded text-blue-500 focus:ring-0">
+              <span class="text-sm font-medium text-slate-200">Contador de Vagas</span>
+            </label>
+            <label class="checkbox-card flex items-center gap-3 p-3.5 bg-slate-950 border border-slate-800 rounded-xl cursor-pointer hover:border-slate-700 transition">
+              <input type="checkbox" name="11_funcionalidades[]" value="Lista de espera" class="rounded text-blue-500 focus:ring-0">
+              <span class="text-sm font-medium text-slate-200">Lista de Espera</span>
+            </label>
+            <label class="checkbox-card flex items-center gap-3 p-3.5 bg-slate-950 border border-slate-800 rounded-xl cursor-pointer hover:border-slate-700 transition">
+              <input type="checkbox" name="11_funcionalidades[]" value="Painel administrativo" class="rounded text-blue-500 focus:ring-0">
+              <span class="text-sm font-medium text-slate-200">Painel ADM</span>
+            </label>
+            <label class="checkbox-card flex items-center gap-3 p-3.5 bg-slate-950 border border-slate-800 rounded-xl cursor-pointer hover:border-slate-700 transition">
+              <input type="checkbox" name="11_funcionalidades[]" value="Check-in na portaria" class="rounded text-blue-500 focus:ring-0">
+              <span class="text-sm font-medium text-slate-200">Check-in</span>
+            </label>
+            <label class="checkbox-card flex items-center gap-3 p-3.5 bg-slate-950 border border-slate-800 rounded-xl cursor-pointer hover:border-slate-700 transition">
+              <input type="checkbox" name="11_funcionalidades[]" value="Ingresso / QR Code" class="rounded text-blue-500 focus:ring-0">
+              <span class="text-sm font-medium text-slate-200">QR Code</span>
+            </label>
+            <label class="checkbox-card flex items-center gap-3 p-3.5 bg-slate-950 border border-slate-800 rounded-xl cursor-pointer hover:border-slate-700 transition">
+              <input type="checkbox" name="11_funcionalidades[]" value="Exportar relatórios em Excel" class="rounded text-blue-500 focus:ring-0">
+              <span class="text-sm font-medium text-slate-200">Exportar Excel</span>
+            </label>
+            <label class="checkbox-card flex items-center gap-3 p-3.5 bg-slate-950 border border-slate-800 rounded-xl cursor-pointer hover:border-slate-700 transition">
+              <input type="checkbox" name="11_funcionalidades[]" value="WhatsApp Automático" class="rounded text-blue-500 focus:ring-0">
+              <span class="text-sm font-medium text-slate-200">WhatsApp Auto</span>
+            </label>
+            <label class="checkbox-card flex items-center gap-3 p-3.5 bg-slate-950 border border-slate-800 rounded-xl cursor-pointer hover:border-slate-700 transition">
+              <input type="checkbox" name="11_funcionalidades[]" value="Pagamento PIX Integrado" class="rounded text-blue-500 focus:ring-0">
+              <span class="text-sm font-medium text-slate-200">Pagamento PIX</span>
+            </label>
+            <label class="checkbox-card flex items-center gap-3 p-3.5 bg-slate-950 border border-slate-800 rounded-xl cursor-pointer hover:border-slate-700 transition">
+              <input type="checkbox" name="11_funcionalidades[]" value="Área do Participante" class="rounded text-blue-500 focus:ring-0">
+              <span class="text-sm font-medium text-slate-200">Área do Participante</span>
+            </label>
+            <label class="checkbox-card flex items-center gap-3 p-3.5 bg-slate-950 border border-slate-800 rounded-xl cursor-pointer hover:border-slate-700 transition">
+              <input type="checkbox" name="11_funcionalidades[]" value="Lista de presença digital" class="rounded text-blue-500 focus:ring-0">
+              <span class="text-sm font-medium text-slate-200">Lista de Presença</span>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- 12. ENVIO DE MATERIAIS -->
+      <section class="space-y-6">
+        <div class="flex items-center gap-3 border-b border-slate-800 pb-3">
+          <span class="flex items-center justify-center w-8 h-8 rounded-xl bg-blue-600/20 text-blue-400 font-bold text-sm border border-blue-500/30">12</span>
+          <h2 class="text-xl font-bold text-white">Material e Mídias</h2>
+        </div>
+
+        <div>
+          <label for="material_links" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Link do Drive / Dropbox contendo os arquivos</label>
+          <p class="text-xs text-slate-400 mb-3">Envie os links contendo: Logo (PNG/SVG), fotos, vídeos, mapas ou imagens da montanha/local.</p>
+          <textarea id="material_links" name="12_links_materiais" rows="3" placeholder="Cole aqui os links do Google Drive, WeTransfer ou Dropbox..." class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-slate-100 placeholder-slate-600 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 text-sm leading-relaxed"></textarea>
+        </div>
+      </section>
+
+      <!-- BOTÃO DE SUBMISSÃO -->
+      <div class="pt-6 border-t border-slate-800">
+        <button type="submit" id="submit-btn" class="w-full bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-bold py-4 px-8 rounded-2xl shadow-xl shadow-blue-600/20 transition-all duration-200 transform active:scale-[0.99] disabled:opacity-50">
+          Enviar Briefing Completo
+        </button>
       </div>
 
-      <div class="form-group">
-        <label for="email">E-mail</label>
-        <input type="email" id="email" name="email" required placeholder="seuemail@exemplo.com">
-      </div>
+      <!-- MENSAGEM DE STATUS -->
+      <div id="status-message" class="hidden p-4 rounded-xl text-sm text-center font-medium"></div>
 
-      <div class="form-group">
-        <label for="message">Mensagem</label>
-        <textarea id="message" name="message" required placeholder="Escreva sua mensagem aqui..."></textarea>
-      </div>
-
-      <button type="submit" id="submit-btn">Enviar Mensagem</button>
-
-      <div id="feedback" class="feedback-message"></div>
     </form>
   </div>
 
   <script>
-    const form = document.getElementById('contact-form');
+    const form = document.getElementById('briefing-evento-form');
     const submitBtn = document.getElementById('submit-btn');
-    const feedback = document.getElementById('feedback');
+    const statusMessage = document.getElementById('status-message');
 
-    form.addEventListener('submit', async function(event) {
-      event.preventDefault();
-
-      // Desabilita o botão enquanto envia
+    form.addEventListener('submit', async function(e) {
+      e.preventDefault();
+      
       submitBtn.disabled = true;
-      submitBtn.textContent = 'Enviando...';
-      feedback.className = 'feedback-message';
-      feedback.style.display = 'none';
+      submitBtn.textContent = 'Enviando briefing...';
+      statusMessage.className = 'hidden';
 
       const formData = new FormData(form);
 
@@ -184,27 +486,21 @@
         });
 
         if (response.ok) {
-          feedback.textContent = 'Mensagem enviada com sucesso! Em breve retornaremos.';
-          feedback.classList.add('success');
+          statusMessage.textContent = ' Briefing enviado com sucesso! Suas informações foram registradas.';
+          statusMessage.className = 'p-4 rounded-xl text-sm text-center font-medium bg-emerald-500/10 border border-emerald-500/30 text-emerald-400';
           form.reset();
         } else {
-          const data = await response.json();
-          if (Object.hasOwn(data, 'errors')) {
-            feedback.textContent = data["errors"].map(error => error["message"]).join(", ");
-          } else {
-            feedback.textContent = 'Ocorreu um erro ao enviar. Tente novamente mais tarde.';
-          }
-          feedback.classList.add('error');
+          statusMessage.textContent = ' Ocorreu um erro ao enviar. Verifique os dados e tente novamente.';
+          statusMessage.className = 'p-4 rounded-xl text-sm text-center font-medium bg-rose-500/10 border border-rose-500/30 text-rose-400';
         }
       } catch (error) {
-        feedback.textContent = 'Erro de conexão. Verifique sua rede e tente novamente.';
-        feedback.classList.add('error');
+        statusMessage.textContent = ' Erro de conexão com a rede. Tente novamente.';
+        statusMessage.className = 'p-4 rounded-xl text-sm text-center font-medium bg-rose-500/10 border border-rose-500/30 text-rose-400';
       } finally {
         submitBtn.disabled = false;
-        submitBtn.textContent = 'Enviar Mensagem';
+        submitBtn.textContent = 'Enviar Briefing Completo';
       }
     });
   </script>
-
 </body>
 </html>
